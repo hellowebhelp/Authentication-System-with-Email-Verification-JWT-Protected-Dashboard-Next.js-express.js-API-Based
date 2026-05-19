@@ -1,0 +1,12 @@
+my-app/
+├── pages/
+│   ├── login.jsx
+│   ├── register.jsx
+│   └── dashboard.jsx
+├── utils/
+│   └── callApi.js        ← all API calls
+├── styles/
+│   └── globals.css
+├── middleware.js
+└── .env.local
+
