@@ -10,12 +10,15 @@ export async function registerUser(name, email, password) {
 
   const data = await res.json()
 
-  if (!res.ok) throw new Error(data.message || 'Registration failed')
+  // if (!res.ok) throw new Error(data.message || 'Registration failed')
+
+  // ✅ CORRECT — match what backend actually sends FOR DEVELOPER 
+  if (!res.ok) throw new Error(data.error || data.message || 'Registration failed')
 
   return data
 }
 
-// Login 
+// Login: POST method
 export async function loginUser(email, password) {
   const res = await fetch(`${API_URL}/login`, {
     method: 'POST',
@@ -25,7 +28,8 @@ export async function loginUser(email, password) {
 
   const data = await res.json()
 
-  if (!res.ok) throw new Error(data.message || 'Login failed')
+  // if (!res.ok) throw new Error(data.message || 'Login failed')
+    if (!res.ok) throw new Error(data.error || data.message || 'Login failed')
 
   return data
 }
@@ -33,7 +37,7 @@ export async function loginUser(email, password) {
 // Save token + user to localStorage
 export function saveAuth(token, user) {
   localStorage.setItem('token', token)
-  localStorage.setItem('user', JSON.stringify(user))
+  localStorage.setItem('user', JSON.stringify(user)) // generate user info save in localStorage that permission in backend
   // console.log(token);
 }
 
